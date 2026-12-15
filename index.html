@@ -18,11 +18,21 @@
       property="og:description"
       content="Join us in Udaipur for four days of celebration."
     />
-    <!-- After deployment, uncomment and use your real absolute addresses:
-<meta property="og:url" content="https://YOUR-DOMAIN/">
-<meta property="og:image" content="https://YOUR-DOMAIN/assets/preview.jpg">
-<meta name="twitter:card" content="summary_large_image">
--->
+
+    <meta property="og:url" content="https://wedding-mu-jet-49.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://wedding-mu-jet-49.vercel.app/assets/preview.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Wedding invitation of Tarini and Raghav"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <!-- noindex asks search engines not to list the page. It is NOT privacy: anyone with the link can open it. -->
     <meta name="robots" content="noindex, nofollow" />
     <meta
@@ -1528,7 +1538,9 @@
                     checked
                   /><span>Yes, with joy</span></label
                 ><label
-                  ><input type="radio" name="yes" value="" id="gNo" /><span>Sorry, we can't</span></label
+                  ><input type="radio" name="yes" value="" id="gNo" /><span
+                    >Sorry, we can't</span
+                  ></label
                 >
               </div>
             </fieldset>
@@ -2575,7 +2587,11 @@
           const wide = w >= 900 || (w >= 560 && w > h * 1.2),
             side = wide ? 34 : 13,
             small = wide && w < 900, // a phone held sideways
-            mid = small ? w * 0.62 : wide ? Math.min(w * 0.5, 760) : w - side * 2,
+            mid = small
+              ? w * 0.62
+              : wide
+                ? Math.min(w * 0.5, 760)
+                : w - side * 2,
             col = small ? 26 : 44,
             top = wide ? h * 0.05 : h * 0.022,
             spring = wide ? h * 0.34 : h * 0.17;
@@ -2608,17 +2624,17 @@
                   [a + mid - 20, 8],
                 ]
               : wide
-              ? bays.flatMap((b, i) => {
-                  const y = b[2] - (i === 1 ? 14 : 44);
-                  return [
-                    [b[0] + 2, y],
-                    [b[1] - r - 2, y],
+                ? bays.flatMap((b, i) => {
+                    const y = b[2] - (i === 1 ? 14 : 44);
+                    return [
+                      [b[0] + 2, y],
+                      [b[1] - r - 2, y],
+                    ];
+                  })
+                : [
+                    [12, 8],
+                    [w - r - 12, 8],
                   ];
-                })
-              : [
-                  [12, 8],
-                  [w - r - 12, 8],
-                ];
           s.innerHTML = `<path fill-rule="evenodd" d="M0 0H${w}V${h}H0Z${line(0)}" fill="#fcf1de"/>${shaft}<path d="${line(0)}" fill="none" stroke="#b98a3e" stroke-width="1.5"/><path d="${line(6)}" fill="none" stroke="#fffaf0" stroke-width="2" opacity=".9"/>
     <g color="#b98a3e">${spots.map((p) => `<use href="#bloom" x="${p[0]}" y="${p[1]}" width="${r}" height="${r}"/>`).join("")}</g>`;
         };
