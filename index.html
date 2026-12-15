@@ -60,6 +60,7 @@
           format("woff2");
       }
       :root {
+        --vh: 1vh;
         color-scheme: light;
         --ivory: #fcf6ea;
         --champagne: #efdfc2;
@@ -82,6 +83,11 @@
           env(safe-area-inset-right, 0px)
         );
       }
+      @supports (height: 1svh) {
+        :root {
+          --vh: 1svh;
+        }
+      }
       * {
         box-sizing: border-box;
         min-width: 0;
@@ -89,6 +95,8 @@
       html {
         scroll-behavior: smooth;
         -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
       }
       body {
         margin: 0;
@@ -194,13 +202,26 @@
         background: var(--wine);
         color: var(--ivory);
       }
-      .btn:hover {
-        background: var(--wine);
-        color: var(--ivory);
+      @media (hover: hover) {
+        .btn:hover {
+          background: var(--wine);
+          color: var(--ivory);
+        }
       }
-      .btn.full:hover {
-        background: var(--rose);
-        border-color: var(--rose);
+      @media (hover: hover) {
+        .btn.full:hover {
+          background: var(--rose);
+          border-color: var(--rose);
+        }
+      }
+      .btn:active,
+      .round:active {
+        opacity: 0.7;
+      }
+      a,
+      button,
+      label {
+        touch-action: manipulation;
       }
       .row {
         display: flex;
@@ -302,7 +323,7 @@
       }
       #env {
         position: relative;
-        width: min(84vw, 500px, 74vh);
+        width: min(84vw, 500px, calc(74 * var(--vh)));
         aspect-ratio: 1.42;
         padding: 0;
         border: 0;
@@ -372,18 +393,10 @@
           opacity 0.35s,
           transform 0.35s;
       }
-      #env:hover .seal {
-        transform: translate(-50%, -50%) scale(1.05);
-      }
-      #skip {
-        position: relative;
-        min-height: 44px;
-        padding: 8px 18px;
-        background: none;
-        border: 0;
-        border-bottom: 1px solid #b98a3e88;
-        color: var(--champagne);
-        cursor: pointer;
+      @media (hover: hover) {
+        #env:hover .seal {
+          transform: translate(-50%, -50%) scale(1.05);
+        }
       }
       #cover:focus {
         outline: 0;
@@ -410,8 +423,7 @@
         transition: transform 1.2s cubic-bezier(0.6, 0, 0.8, 0.4) 1.9s;
         transform: translateY(12%) scale(1.5);
       }
-      #cover.go p,
-      #cover.go #skip {
+      #cover.go p {
         opacity: 0;
         transition: opacity 0.3s;
       }
@@ -510,7 +522,6 @@
         >
       </button>
       <p aria-hidden="true">Tap the seal to open</p>
-      <button id="skip" type="button">Skip to the invitation</button>
     </div>
 
     <!-- Shared line art -->
@@ -626,7 +637,7 @@
       <style>
         #hero {
           position: relative;
-          height: 100svh;
+          height: calc(100 * var(--vh));
           min-height: 620px;
           max-height: 1100px;
           overflow: hidden;
@@ -682,7 +693,7 @@
           position: absolute;
           left: 50%;
           bottom: 0;
-          width: min(88vw, 46svh, 470px);
+          width: min(88vw, calc(46 * var(--vh)), 470px);
           transform: translateX(-50%);
         }
         #hero .pair svg {
@@ -698,7 +709,7 @@
         #hero .say {
           position: absolute;
           inset: 0;
-          padding: clamp(58px, 10.5svh, 104px) 34px 0;
+          padding: clamp(58px, calc(10.5 * var(--vh)), 104px) 34px 0;
         }
         #hero .deva {
           font-size: 17px;
@@ -706,15 +717,15 @@
         }
         #hero .fam {
           max-width: 19em;
-          margin: clamp(14px, 3svh, 30px) auto 0;
-          font-size: clamp(16px, 2svh, 18px);
+          margin: clamp(14px, calc(3 * var(--vh)), 30px) auto 0;
+          font-size: clamp(16px, calc(2 * var(--vh)), 18px);
           line-height: 1.45;
           text-wrap: balance;
         }
         #hero h1 {
-          font-size: clamp(50px, min(16vw, 8.6svh), 98px);
+          font-size: clamp(50px, min(16vw, calc(8.6 * var(--vh))), 98px);
           line-height: 1;
-          margin-top: clamp(10px, 2svh, 22px);
+          margin-top: clamp(10px, calc(2 * var(--vh)), 22px);
           outline: 0;
         }
         #hero h1 i {
@@ -724,8 +735,8 @@
           line-height: 1.05;
         }
         #hero .when {
-          margin-top: clamp(12px, 2svh, 22px);
-          font-size: clamp(18px, 2.3svh, 22px);
+          margin-top: clamp(12px, calc(2 * var(--vh)), 22px);
+          font-size: clamp(18px, calc(2.3 * var(--vh)), 22px);
           line-height: 1.4;
         }
         .flame {
@@ -754,7 +765,7 @@
             max-width: 30em;
           }
           #hero .pair {
-            width: min(50svh, 520px);
+            width: min(calc(50 * var(--vh)), 520px);
           }
         }
       </style>
@@ -1026,9 +1037,11 @@
           stroke-linecap: round;
           stroke-linejoin: round;
         }
-        .round:hover {
-          background: var(--wine);
-          color: var(--ivory);
+        @media (hover: hover) {
+          .round:hover {
+            background: var(--wine);
+            color: var(--ivory);
+          }
         }
         #strip {
           display: flex;
@@ -1065,8 +1078,10 @@
           object-fit: cover;
           transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
         }
-        #strip button:hover > * {
-          transform: scale(1.04);
+        @media (hover: hover) {
+          #strip button:hover > * {
+            transform: scale(1.04);
+          }
         }
         #strip p {
           margin-top: 12px;
@@ -1104,14 +1119,14 @@
           min-height: 0;
         }
         #box .pic > svg {
-          width: min(100%, calc((100vh - 200px) * 0.8));
+          width: min(100%, calc((100 * var(--vh) - 200px) * 0.8));
           height: auto;
           aspect-ratio: 4/5;
         }
         #box .pic > img {
           width: auto;
           height: auto;
-          max-height: calc(100vh - 190px);
+          max-height: calc(100 * var(--vh) - 190px);
         }
         #box .foot {
           display: flex;
@@ -1128,9 +1143,11 @@
           border-color: var(--champagne);
           color: var(--champagne);
         }
-        #box .round:hover {
-          background: var(--champagne);
-          color: var(--wine);
+        @media (hover: hover) {
+          #box .round:hover {
+            background: var(--champagne);
+            color: var(--wine);
+          }
         }
         #box :focus-visible {
           outline-color: var(--champagne);
@@ -1326,11 +1343,11 @@
           <div id="days"></div>
           <div class="all">
             <button class="btn full" id="icsAll" type="button">
-              Save the whole itinerary (.ics)
+              Save the whole itinerary
             </button>
             <p>
-              Google Calendar opens a draft for you to save. The .ics file works
-              with Apple Calendar and Outlook.
+              Google Calendar opens a draft for you to save. The whole itinerary
+              also works with Apple Calendar and Outlook.
             </p>
           </div>
         </div>
@@ -1427,6 +1444,10 @@
         }
         #rsvp .pick label {
           margin: 0;
+          position: relative;
+          display: grid;
+        }
+        #rsvp .pick span {
           min-height: 52px;
           display: grid;
           place-items: center;
@@ -1441,12 +1462,12 @@
           position: absolute;
           opacity: 0;
         }
-        #rsvp .pick label:has(:checked) {
+        #rsvp .pick :checked + span {
           background: var(--wine);
           color: var(--ivory);
           border-color: var(--wine);
         }
-        #rsvp .pick label:has(:focus-visible) {
+        #rsvp .pick :focus-visible + span {
           outline: 3px solid var(--rose);
           outline-offset: 3px;
         }
@@ -1505,10 +1526,9 @@
                     value="1"
                     id="gYes"
                     checked
-                  />Yes, with joy</label
+                  /><span>Yes, with joy</span></label
                 ><label
-                  ><input type="radio" name="yes" value="" id="gNo" />Sorry, we
-                  can't</label
+                  ><input type="radio" name="yes" value="" id="gNo" /><span>Sorry, we can't</span></label
                 >
               </div>
             </fieldset>
@@ -1572,9 +1592,11 @@
           border-color: #f3d9b4;
           color: #fbeed8;
         }
-        #bless .btn:hover {
-          background: #f3d9b4;
-          color: var(--wine);
+        @media (hover: hover) {
+          #bless .btn:hover {
+            background: #f3d9b4;
+            color: var(--wine);
+          }
         }
         #bless :focus-visible {
           outline-color: #f3d9b4;
@@ -1643,10 +1665,15 @@
         text-decoration: none;
         font-size: 17px;
       }
-      #nav a:hover,
       #nav a[aria-current] {
         background: var(--wine);
         color: var(--ivory);
+      }
+      @media (hover: hover) {
+        #nav a:hover {
+          background: var(--wine);
+          color: var(--ivory);
+        }
       }
       #music {
         position: fixed;
@@ -1657,6 +1684,133 @@
       }
       #plainpad {
         height: 0;
+      }
+    </style>
+    <!-- ═════════ SMALL AND SIDEWAYS PHONES ═════════ Last, so these win. -->
+    <style>
+      @media (max-width: 600px) {
+        #places .row > * {
+          flex: 1 1 auto;
+        }
+        #schedule .all .btn,
+        #bless .row > * {
+          width: 100%;
+        }
+        #bless .row {
+          max-width: 320px;
+          margin-inline: auto;
+        }
+      }
+      @media (max-width: 400px) {
+        #directions .legs b {
+          font-size: 21px;
+        }
+        #directions .legs span {
+          font-size: 17px;
+        }
+      }
+      @media (max-width: 340px) {
+        #hero .say {
+          padding-inline: 26px;
+        }
+        #hero .when {
+          font-size: 16.5px;
+        }
+        .ev {
+          grid-template-columns: 88px minmax(0, 1fr);
+          gap: 14px;
+        }
+        .ev .wear {
+          align-items: start;
+        }
+        #families .who {
+          padding-inline: 24px;
+        }
+        #families h2 {
+          font-size: clamp(32px, 12.4vw, 40px);
+        }
+        #rsvp .pick span {
+          padding-inline: 6px;
+        }
+        #nav a {
+          padding: 0 11px;
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 300px) {
+        h2 {
+          font-size: 30px;
+        }
+        #count dt {
+          font-size: 15px;
+        }
+        #count dd {
+          font-size: 32px;
+        }
+        #rsvp .pick {
+          grid-template-columns: 1fr;
+        }
+        .ev .acts {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-height: 480px) and (orientation: landscape) {
+        #cover {
+          gap: 10px;
+          padding: 10px;
+        }
+        #cover p {
+          font-size: 16px;
+        }
+        #cover .vine {
+          width: 46vh;
+        }
+        #cover .v1 {
+          left: 0;
+        }
+        #cover .v2 {
+          right: 0;
+        }
+        #env {
+          width: min(50vw, calc(78 * var(--vh)));
+        }
+        #hero {
+          min-height: 470px;
+        }
+        #hero .say {
+          padding-top: 46px;
+        }
+        #hero .fam {
+          max-width: 19em;
+          margin-top: 4px;
+          line-height: 1.35;
+        }
+        #hero h1 {
+          font-size: clamp(40px, 6.4vw, 56px);
+          margin-top: 8px;
+        }
+        #hero h1 i {
+          display: inline;
+          font-size: 0.8em;
+          margin: 0 0.2em;
+        }
+        #hero .when {
+          margin-top: 8px;
+          font-size: 18px;
+        }
+        #hero .pair {
+          width: 250px;
+        }
+        #box .fit {
+          gap: 8px;
+          padding-block: 8px;
+        }
+        #box .pic > svg {
+          width: calc((100 * var(--vh) - 128px) * 0.8);
+        }
+        #box .pic > img {
+          max-height: calc(100 * var(--vh) - 128px);
+        }
       }
     </style>
     <nav id="nav" class="live" aria-label="Shortcuts">
@@ -1710,9 +1864,6 @@
         city: "Udaipur, Rajasthan",
         timezone: "Asia/Kolkata",
         mainEvent: "pheras", // id of the event the countdown runs to
-
-        // Hero photo, e.g. 'assets/hero.jpg'. Empty shows the illustration. focus = which part stays in view.
-        heroPhoto: { src: "", alt: "Tarini and Raghav", focus: "50% 70%" },
 
         // Reused by the events below.
         venues: {
@@ -1845,41 +1996,49 @@
           },
         ],
 
-        // For photos, set src: 'assets/photo-1.jpg' (portrait 4:5 is best). Without src, the named illustration shows.
+        // Hero photo. An empty src shows the illustration. focus = which part stays in view.
         heroPhoto: {
           src: "assets/hero.png",
           alt: "Tarini and Raghav by the lake at sunset",
           focus: "50% 60%",
         },
 
+        // Gallery photos (portrait 4:5 is best). Names must match the files in assets/ exactly, including .png
+        // art = the drawing shown only if that photo is missing
         gallery: [
           {
             src: "assets/photo-1.png",
+            art: "door",
             alt: "Tarini and Raghav laughing in marigold garlands",
             caption: "Garlands and giggles",
           },
           {
             src: "assets/photo-2.png",
+            art: "chai",
             alt: "The couple sharing chai on a railway bench in the rain",
             caption: "Two cups of chai, Jaipur",
           },
           {
             src: "assets/photo-3.png",
+            art: "kites",
             alt: "The couple flying kites on a rooftop",
             caption: "Makar Sankranti, 2023",
           },
           {
             src: "assets/photo-4.png",
+            art: "boat",
             alt: "A proposal in a small boat at dusk",
             caption: "Fateh Sagar, the day she said yes",
           },
           {
             src: "assets/photo-5.png",
+            art: "couple",
             alt: "Hands with mehendi and a gold ring",
             caption: "Mehendi and a promise",
           },
           {
             src: "assets/photo-6.png",
+            art: "diyas",
             alt: "Clay lamps on steps beside a lake",
             caption: "Lamps on the ghat",
           },
@@ -2353,12 +2512,14 @@
           },
         };
         /* A real photo when there is one, otherwise (or if the file is missing) the illustration */
-        const picture = (p, art, cls = "") => {
+        const picture = (p, art, cls = "", failed) => {
           if (!p.src) return art();
           const i = new Image();
+          i.draggable = false; // lets a swipe change the picture
           i.alt = p.alt || "";
           i.decoding = "async";
-          if (cls !== "now") i.loading = "lazy";
+          if (cls === "now") i.fetchPriority = "high";
+          else i.loading = "lazy";
           i.width = 800;
           i.height = 1000;
           i.style.objectPosition = p.focus || "";
@@ -2366,6 +2527,7 @@
             const t = document.createElement("div");
             t.innerHTML = art();
             i.replaceWith(t.firstElementChild);
+            if (failed) failed();
           };
           i.src = p.src;
           return i;
@@ -2395,11 +2557,14 @@
         $("cvSeal").textContent = W.bride.name[0] + "&" + W.groom.name[0];
 
         const heroArt = () => scene("hero");
-        put($("heroBg"), picture(W.heroPhoto, heroArt, "now"));
-        if (W.heroPhoto.src) $("hero").classList.add("photo");
-        else
+        const drawPair = () => {
+          $("hero").classList.remove("photo");
           $("heroPair").innerHTML =
             `<svg viewBox="-60 0 360 336" aria-hidden="true"><path d="M-900 290H1140V420H-900Z" fill="#f6e3c4"/><path d="M-900 290H1140V297H-900Z" fill="#fffaf0"/><path d="M-900 318H1140" stroke="#d9b78a" stroke-width="1.5"/>${twoPeople}${diya(-38, 318, 0.9)}${diya(-78, 326, 0.9)}${diya(272, 318, 0.9)}${diya(312, 326, 0.9)}</svg>`;
+        };
+        if (W.heroPhoto.src) $("hero").classList.add("photo");
+        else drawPair();
+        put($("heroBg"), picture(W.heroPhoto, heroArt, "now", drawPair));
 
         const drawArcade = () => {
           const s = $("arcade"),
@@ -2407,10 +2572,11 @@
             h = s.clientHeight;
           if (!w || !h) return;
           s.setAttribute("viewBox", `0 0 ${w} ${h}`);
-          const wide = w >= 900,
+          const wide = w >= 900 || (w >= 560 && w > h * 1.2),
             side = wide ? 34 : 13,
-            mid = wide ? Math.min(w * 0.5, 760) : w - side * 2,
-            col = 44,
+            small = wide && w < 900, // a phone held sideways
+            mid = small ? w * 0.62 : wide ? Math.min(w * 0.5, 760) : w - side * 2,
+            col = small ? 26 : 44,
             top = wide ? h * 0.05 : h * 0.022,
             spring = wide ? h * 0.34 : h * 0.17;
           const a = (w - mid) / 2,
@@ -2435,8 +2601,13 @@
                 )
                 .join("")
             : "";
-          const r = wide ? 62 : 30,
-            spots = wide
+          const r = small ? 34 : wide ? 62 : 30,
+            spots = small
+              ? [
+                  [a - 14, 8],
+                  [a + mid - 20, 8],
+                ]
+              : wide
               ? bays.flatMap((b, i) => {
                   const y = b[2] - (i === 1 ? 14 : 44);
                   return [
@@ -2499,7 +2670,7 @@
         const icsText = (s) =>
           String(s)
             .replace(/\\/g, "\\\\")
-            .replace(/;/g, "\;")
+            .replace(/;/g, "\\;")
             .replace(/,/g, "\\,")
             .replace(/\r?\n/g, "\\n");
         const fold = (l) => {
@@ -2599,18 +2770,11 @@
     <p class="time"><time datetime="${new Date(e.from).toISOString()}">${clock(e.start)}</time>${e.end ? ` to ${clock(e.end)}` : "<br>End time to be confirmed"}</p>
     <p class="venue">${esc(e.spot || e.v.name)}${e.spot ? "<br>" + esc(e.v.name) : ""}</p>
     ${e.dress ? `<p class="wear"><i style="background:${esc(e.color)}"></i><span>${esc(e.dress)}</span></p>` : ""}</div>
-    <div class="acts"><a class="btn" href="${esc(mapLink(e.v))}" target="_blank" rel="noopener" aria-label="Directions to ${esc(e.name)}">Directions</a><a class="btn" href="${esc(google(e))}" target="_blank" rel="noopener" aria-label="Add ${esc(e.name)} to Google Calendar">Google Calendar</a><button class="btn" type="button" data-ics="${esc(e.id)}" aria-label="Save ${esc(e.name)} as an .ics file">.ics file</button></div></article>`,
+    <div class="acts"><a class="btn" href="${esc(mapLink(e.v))}" target="_blank" rel="noopener" aria-label="Directions to ${esc(e.name)}">Directions</a><a class="btn" href="${esc(google(e))}" target="_blank" rel="noopener" aria-label="Add ${esc(e.name)} to Google Calendar">Google Calendar</a></div></article>`,
                 )
                 .join("")}</div></section>`,
           )
           .join("");
-        $("days").addEventListener("click", (ev) => {
-          const b = ev.target.closest("[data-ics]");
-          if (b) {
-            const e = events.find((x) => x.id === b.dataset.ics);
-            save(fileName(e.name) + ".ics", ics([e]));
-          }
-        });
         {
           const g = $("days").querySelectorAll(".evs"),
             last = g[g.length - 1];
@@ -2938,7 +3102,9 @@
         const bar = () => {
           $("nav").classList.toggle(
             "on",
-            root.classList.contains("opened") && scrollY > innerHeight * 0.55,
+            root.classList.contains("opened") &&
+              scrollY > innerHeight * 0.55 &&
+              !/^(text|select-one)$/.test(document.activeElement.type), // stays clear of the keyboard
           );
           let now = "";
           for (const a of $("nav").children) {
@@ -2954,6 +3120,8 @@
               : a.removeAttribute("aria-current");
         };
         addEventListener("scroll", bar, { passive: true });
+        addEventListener("focusin", bar);
+        addEventListener("focusout", () => setTimeout(bar, 60));
 
         /* ───────── The envelope ───────── */
         const cover = $("cover"),
@@ -2983,7 +3151,6 @@
         } else {
           rest.forEach((x) => (x.inert = true));
           $("env").onclick = () => open(false);
-          $("skip").onclick = () => open(true);
           addEventListener("keydown", (e) => {
             if (e.key === "Escape" && cover.isConnected) open(true);
           });
